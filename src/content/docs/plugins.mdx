@@ -1,0 +1,151 @@
+---
+title: Plug-ins
+description: Add CLAP instruments and effects to freesp16 on the TORAIZ SP-16, install them from a USB key and play them on PLUGIN tracks.
+---
+
+import { Aside, FileTree, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Since **0.2.3**, freesp16 hosts **CLAP plug-ins**: software instruments on PLUGIN tracks, and effects in FX1, FX2,
+SEND and MASTER. You play them from the pads, the sequencer and MIDI like any other track, turn their parameters with
+the six encoders, and many draw their own page on the screen. CLAP is an open plug-in standard, like VST in a computer
+studio.
+
+Plug-ins for the SP-16 follow the [**sp16plugins**](https://github.com/hdslave/sp16plugins) specification: the file
+format and how it is built for the unit, the six-encoder parameter pages, the on-screen page, presets, and the release
+ZIP. Any plug-in written to it works in freesp16, and in any other app on the key that hosts plug-ins.
+
+## Available plug-ins
+
+### SH-1
+
+A subtractive monosynth in the spirit of a classic one-oscillator synth: one VCO with a sub-oscillator and noise, a
+resonant four-pole filter that self-oscillates, an ADSR, an LFO that follows the tempo, portamento and legato, played
+as one voice or four. 36 parameters on six pages of six encoders, its own page on the screen and 17 factory presets.
+
+![SH-1's page on the SP-16 screen, with its VCO section selected](../../assets/plugins/sh1-vco.png)
+
+<LinkCard
+	title="Download SH-1"
+	description="The ZIP of the latest release, ready to unzip on your USB key."
+	href="https://github.com/freesp16/plugin-sh1/releases/latest"
+/>
+
+More plug-ins built to the sp16plugins specification work the same way: look for a release ZIP or a `.clap` file
+**built for the SP-16** (32-bit ARM). The [Discord server](https://discord.gg/DedpwtE6EK) is the place to share them.
+
+<Aside type="caution" title="Desktop plug-ins don't run on the SP-16">
+	A `.clap` made for Windows, macOS or a Linux PC can't load on the instrument: it must be built for the unit (ARMv7,
+	armel, glibc 2.13) as the sp16plugins specification describes. freesp16 skips files it can't load.
+</Aside>
+
+## Install a plug-in
+
+You need freesp16 **0.2.3 or later** on your USB key, installed with the boot menu as in the
+[install guide](/install/hardware/).
+
+<Steps>
+
+1. **Download the plug-in's release ZIP**, for example `plugin-sh1-0.1.0.zip` from the
+   [SH-1 releases](https://github.com/freesp16/plugin-sh1/releases/latest).
+
+2. **Unzip it at the root of the USB key**, so that its `Plugins` and `PluginDocs` folders merge with the ones
+   already there. The `.clap` file must end up directly in `Plugins/`, not in a sub-folder. A plug-in that comes as a
+   bare `.clap` file goes straight into `Plugins/`; create the folder if it isn't there.
+
+    <FileTree>
+    - USB key (FAT32)
+      - autoexec.bin the boot menu
+      - freesp16 the app
+      - freesp16-data/
+      - Plugins/ **plug-ins go here**, shared by every app on the key
+        - plugin-sh1.clap
+      - PluginDocs/
+        - SH-1-docs/ the plug-in's manual and licences
+      - Presets/
+        - Plugins/ your plug-in presets, created when you save one
+    </FileTree>
+
+3. **Eject the key safely**, plug it into the instrument and start freesp16 from the boot menu.
+
+</Steps>
+
+freesp16 looks in `Plugins/` the first time a project needs a plug-in or you open a plug-in list. It checks each file
+on its own, so one broken plug-in can't stop the others or the app.
+
+<Aside type="tip" title="Keep the file name">
+	Projects remember a plug-in by its id and file. When you update a plug-in, copy the new `.clap` over the old one
+	with the same name. To remove a plug-in, delete its `.clap` (and its `PluginDocs` folder).
+</Aside>
+
+## Play a plug-in instrument
+
+<Steps>
+
+1. **Make the track a PLUGIN track.** Select a track, open its **TRACK TYPE** and choose **PLUGIN**.
+
+2. **Choose the instrument.** In the **TRACK MENU**, push **SELECT PLUGIN** and pick it from the list, shown as
+   *name · vendor* (for example *SH-1 · freesp16*). The list shows *SCANNING FOR PLUG-INS…* while freesp16 looks in
+   `Plugins/`.
+
+3. **Open its page** with **OPEN UI**, or the **PLUGIN** card. A plug-in with its own page draws it on the screen;
+   touch it to edit. Otherwise the page shows six of its parameters.
+
+4. **Turn the six encoders** to change the parameters of the page the plug-in shows. Plug-ins group their
+   parameters in pages of six; SH-1's are VCO, MIXER, VCF, ENV, LFO and VOICE.
+
+5. **Play it** from the pads, the sequencer or a MIDI keyboard. The sound goes through the track's FX1, FX2 and
+   mixer like any track, and HOME shows its VOLUME, PAN and TRANSPOSE.
+
+</Steps>
+
+![SH-1 with the encoders on its VCF section](../../assets/plugins/sh1-vcf.png)
+
+## Use a plug-in effect
+
+In **SELECT FX** (FX1, FX2, SEND or MASTER), choose **PLUGIN**, then the effect in **SELECT EFFECT PLUGIN**. The
+effect page's **EDITOR** shows the plug-in's own screen when it has one.
+
+## Presets
+
+Push **PRESETS** in the TRACK MENU (or on the plug-in's page) to open the browser: the plug-in's own factory
+presets, your presets, and **INIT**. **SAVE PRESET** saves the current sound in `Presets/Plugins/` on the key, where
+every app on the key finds it. The PRESET card above the page names the current preset and adds `*` once you change
+it.
+
+A plug-in's sound is also saved with your project, and SAVE AS takes it along.
+
+<Aside type="caution" title="Projects with plug-ins need 0.2.3 or later">
+	Older versions of freesp16 don't know PLUGIN tracks or plug-in effects. Projects without plug-ins still open in
+	older versions.
+</Aside>
+
+## Troubleshooting
+
+**The plug-in isn't in SELECT PLUGIN**
+- Check that the `.clap` file is directly in `Plugins/` at the root of the key, not in a sub-folder and not in
+  `freesp16-data/`.
+- Check that it was built for the SP-16, not for a computer.
+- The list shows `NO .CLAP PLUG-INS IN …` when it found none, with the folder it looked in.
+- An effect plug-in is listed in SELECT EFFECT PLUGIN, not in SELECT PLUGIN.
+
+**The page says COULD NOT START or NOT INSTALLED**
+- *NOT INSTALLED*: the project uses a plug-in that isn't in `Plugins/` on this key. Copy it there.
+- *COULD NOT START*: the plug-in is there but failed to start. `bootmenu.log` on the key often says why; send it with
+  your report.
+
+Still stuck? Ask on the [Discord server](https://discord.gg/DedpwtE6EK) or
+[open an issue](https://github.com/freesp16/freesp16/issues/new) with the freesp16 version, the plug-in and its
+version, and the `bootmenu.log` file from the key.
+
+## Make your own plug-in
+
+<LinkCard
+	title="The sp16plugins specification and kit"
+	description="The standard SP-16 plug-ins follow, the SDK, the toolchain for the unit and a conformance checker."
+	href="https://github.com/hdslave/sp16plugins"
+/>
+<LinkCard
+	title="SH-1's source and tutorial"
+	description="A complete, MIT-licensed instrument: how it works, part by part, and how to make your own from it."
+	href="https://github.com/freesp16/plugin-sh1#making-your-own-instrument-from-it"
+/>

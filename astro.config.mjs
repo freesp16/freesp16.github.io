@@ -32,6 +32,7 @@ export default defineConfig({
 						{ label: 'On the Linux desktop', slug: 'install/linux' },
 					],
 				},
+				{ label: 'Plug-ins', slug: 'plugins' },
 				{ label: 'FAQ', slug: 'faq' },
 				{ label: 'Changelog', slug: 'changelog' },
 				{ label: 'Build and contribute', slug: 'contribute' },

@@ -25,8 +25,8 @@ freesp16 keeps the SP-16's workflow and opens its projects, and adds:
   master pair.
 - **[Solo and smarter mutes](#mute-and-solo):** solo from the pads, a mute mode per track (stop the sound or the
   steps), mutes saved per pattern, and a status badge.
-- **[Plug-in instruments (coming soon)](#plug-in-instruments-coming-soon):** a CLAP plug-in host for software
-  instruments and effects.
+- **[Plug-in instruments and effects](#plug-in-instruments-and-effects):** a CLAP plug-in host for software
+  instruments on PLUGIN tracks and effects in every FX slot.
 - **Small things that add up:** touch strip REPEAT hits recorded onto the steps, an optional CPU meter, and the POWER
   button saves your work, unsaved changes included, and reopens it at the next start.
 
@@ -134,10 +134,17 @@ Every effect parameter can be locked per step and modulated by the LFO.
 	]}
 />
 
-## Plug-in instruments (coming soon)
+## Plug-in instruments and effects
 
-freesp16 is getting a **CLAP** plug-in host: load software instruments and effects onto a track and play them from
-the pads and the sequencer, much like VST instruments in a computer studio. CLAP is an open plug-in standard.
+Since 0.2.3, freesp16 hosts **CLAP** plug-ins: load software instruments on PLUGIN tracks and effects in FX1, FX2,
+SEND and MASTER, and play them from the pads, the sequencer and MIDI, much like VST instruments in a computer studio.
+The six encoders follow the plug-in's parameter pages, plug-ins can draw their own page on the screen, and presets
+and sounds are saved with your project. Plug-ins follow the open
+[sp16plugins](https://github.com/hdslave/sp16plugins) specification.
+
+![The SH-1 plug-in's page on the SP-16 screen](../../assets/plugins/sh1-vco.png)
+
+[Install plug-ins and play them →](/plugins/)
 
 ## LFO
 
